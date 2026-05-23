@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta http-equiv="Content-Security-Policy" content="connect-src *; form-action *;">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chá de Bebê do Beni 🦒</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --mint:      #8BBFB8;
+  --mint-dark: #5A9189;
+  --mint-pale: #C8DDD9;
+  --mint-bg:   #DDEEE9;
+  --mint-deep: #3D6B65;
+  --gold:      #C4973A;
+  --gold-light:#E8C97A;
+  --gold-pale: #F5E9C8;
+  --cream:     #F7F3EC;
+  --brown:     #8B6340;
+  --text:      #2C4A46;
+  --text-light:#5A7872;
+  --white:     #FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--mint-bg);color:var(--text);overflow-x:hidden;}
+
+/* ══ HERO ══════════════════════════════════════════════════════ */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#B8D8D4 0%,#9ECAC4 40%,#88BCB5 100%);
+  padding:60px 20px 140px;
+}
+
+/* Stars */
+.star-deco{position:absolute;pointer-events:none;}
+.star-deco svg{display:block;}
+
+/* Cloud SVGs */
+.cloud{position:absolute;pointer-events:none;opacity:.85;}
+
+/* Moon */
+.moon{position:absolute;left:2%;top:32%;width:clamp(80px,12vw,130px);pointer-events:none;opacity:.75;}
+
+/* Balloon */
+.balloon{position:absolute;right:8%;top:12%;width:clamp(60px,9vw,100px);pointer-events:none;}
+
+/* Giraffe */
+.giraffe-hero{position:absolute;bottom:0;right:4%;width:clamp(130px,20vw,230px);pointer-events:none;}
+
+
+/* Grass strip */
+.grass-strip{position:absolute;bottom:0;left:0;right:0;height:70px;pointer-events:none;}
+
+/* Hero text */
+.hero-pretitle{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1rem,2.5vw,1.3rem);letter-spacing:.25em;
+  color:var(--mint-deep);text-transform:uppercase;
+  margin-bottom:10px;animation:fadeUp .9s ease both;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,10vw,6.5rem);font-weight:600;line-height:1.05;
+  color:var(--mint-deep);
+  animation:fadeUp .9s .12s ease both;
+  letter-spacing:.03em;
+}
+.hero-title span{
+  display:block;font-style:italic;font-weight:400;
+  font-size:.55em;letter-spacing:.12em;color:var(--mint-deep);
+  text-transform:uppercase;
+}
+.hero-divider{
+  display:flex;align-items:center;gap:12px;margin:18px auto;
+  animation:fadeUp .9s .24s ease both;
+}
+.hero-divider::before,.hero-divider::after{
+  content:'';width:50px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+.hero-divider::after{transform:scaleX(-1);}
+
+.hero-date{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.1rem,3vw,1.6rem);color:var(--gold);font-weight:500;
+  animation:fadeUp .9s .35s ease both;margin-bottom:6px;
+}
+.hero-location{
+  font-size:clamp(.85rem,2vw,1rem);color:var(--mint-deep);
+  font-weight:600;letter-spacing:.04em;
+  animation:fadeUp .9s .45s ease both;line-height:1.6;
+}
+
+.hero-cards{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  margin-top:28px;animation:fadeUp .9s .55s ease both;
+}
+.hcard{
+  background:rgba(255,255,255,.55);backdrop-filter:blur(10px);
+  border:1.5px solid rgba(255,255,255,.7);border-radius:18px;
+  padding:14px 20px;text-align:center;min-width:120px;
+  box-shadow:0 4px 18px rgba(61,107,101,.1);
+}
+.hcard .hc-icon{font-size:1.4rem;margin-bottom:3px;}
+.hcard .hc-label{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mint-dark);font-weight:700;margin-bottom:2px;}
+.hcard .hc-val{font-family:'Cormorant Garamond',serif;font-size:.97rem;color:var(--mint-deep);font-weight:600;}
+
+/* ══ SHARED SECTION ════════════════════════════════════════════ */
+section{padding:72px 20px;}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,5vw,3rem);font-weight:600;
+  text-align:center;color:var(--mint-deep);margin-bottom:6px;
+}
+.sec-title em{font-style:italic;color:var(--gold);}
+.sec-sub{text-align:center;color:var(--text-light);font-size:.9rem;margin-bottom:44px;line-height:1.6;}
+
+/* ══ INFO ══════════════════════════════════════════════════════ */
+.info-section{
+  background:linear-gradient(160deg,#C8DDD9,#B4CFCA);
+  position:relative;overflow:hidden;
+}
+.info-section::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(196,151,58,.12) 1.5px,transparent 1.5px);
+  background-size:28px 28px;pointer-events:none;
+}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:860px;margin:0 auto;}
+.icard{
+  background:rgba(255,255,255,.7);border-radius:20px;padding:24px 20px;
+  text-align:center;backdrop-filter:blur(8px);
+  border:1.5px solid rgba(255,255,255,.8);
+  box-shadow:0 4px 20px rgba(61,107,101,.08);
+  transition:transform .25s ease;position:relative;overflow:hidden;
+}
+.icard::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--mint-dark),var(--gold));
+}
+.icard:hover{transform:translateY(-4px);}
+.icard .ic-icon{font-size:2rem;margin-bottom:10px;}
+.icard h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--mint-deep);margin-bottom:7px;font-weight:600;}
+.icard p{color:var(--text-light);font-size:.85rem;line-height:1.7;}
+
+
+
+/* ══ LISTA ═════════════════════════════════════════════════════ */
+.lista-section{background:var(--cream);position:relative;}
+.lista-section::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,var(--mint-dark),var(--gold),var(--mint-dark));
+}
+.lista-wrapper{max-width:760px;margin:0 auto;}
+
+.lista-notice{
+  background:linear-gradient(135deg,rgba(139,191,184,.18),rgba(196,151,58,.12));
+  border:1.5px solid var(--mint-pale);border-radius:16px;
+  padding:16px 20px;margin-bottom:32px;
+  display:flex;align-items:flex-start;gap:12px;
+}
+.lista-notice .ln-icon{font-size:1.6rem;flex-shrink:0;}
+.lista-notice p{font-size:.86rem;color:var(--text);line-height:1.7;}
+.lista-notice strong{color:var(--mint-deep);}
+.lista-notice .attn{color:var(--gold);font-weight:700;}
+
+.cat-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;
+  color:var(--mint-deep);padding:10px 0 6px;
+  border-bottom:2px solid var(--mint-pale);margin:28px 0 12px;
+  display:flex;align-items:center;gap:8px;
+}
+
+.item-row{
+  display:flex;align-items:center;gap:11px;
+  background:white;border:1.5px solid #E2EBE9;border-radius:12px;
+  padding:12px 15px;margin-bottom:8px;transition:all .2s ease;
+}
+.item-row:hover{border-color:var(--mint-pale);box-shadow:0 2px 10px rgba(61,107,101,.07);}
+.item-row.taken{background:#F3F8F7;border-color:var(--mint-pale);opacity:.7;}
+.item-icon{font-size:1.2rem;flex-shrink:0;width:24px;text-align:center;}
+.item-info{flex:1;min-width:0;}
+.item-name{font-size:.9rem;font-weight:700;color:var(--text);}
+.item-row.taken .item-name{text-decoration:line-through;text-decoration-color:rgba(0,0,0,.2);color:var(--text-light);}
+.item-brand{font-size:.72rem;color:var(--text-light);margin-top:1px;}
+.item-claimer{display:flex;align-items:center;gap:7px;flex-shrink:0;}
+.taken-badge{
+  background:#E2EBE9;color:var(--mint-dark);border-radius:16px;
+  padding:4px 12px;font-size:.74rem;font-weight:700;
+  border:1.5px solid var(--mint-pale);
+}
+.claim-btn{
+  border:1.5px solid var(--mint-dark);background:transparent;color:var(--mint-dark);
+  border-radius:16px;padding:5px 13px;font-size:.74rem;font-weight:700;
+  cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;white-space:nowrap;
+}
+.claim-btn:hover{background:var(--mint-dark);color:white;}
+.slot-count{font-size:.68rem;color:var(--text-light);white-space:nowrap;}
+
+/* ══ MODAL (gift) ══════════════════════════════════════════════ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(44,74,70,.5);backdrop-filter:blur(6px);z-index:1000;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.active{display:flex;}
+.modal-step{background:white;border-radius:24px;padding:36px 30px;max-width:410px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(44,74,70,.18);animation:mIn .3s ease;border-top:5px solid var(--mint-dark);}
+.modal-step.hidden{display:none;}
+@keyframes mIn{from{transform:scale(.9) translateY(18px);opacity:0;}to{transform:scale(1) translateY(0);opacity:1;}}
+.modal-emoji{font-size:2.5rem;margin-bottom:6px;}
+.modal-step h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--mint-deep);margin-bottom:5px;font-weight:600;}
+.modal-step .msub{color:var(--text-light);font-size:.85rem;margin-bottom:14px;}
+.item-label-box{background:var(--gold-pale);border-radius:10px;padding:9px 14px;font-weight:700;color:var(--brown);margin-bottom:16px;font-size:.88rem;border:1.5px solid rgba(196,151,58,.3);}
+.modal-step input{width:100%;padding:12px 14px;border:1.5px solid #D8E6E3;border-radius:10px;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--text);outline:none;transition:border-color .2s;margin-bottom:7px;}
+.modal-step input:focus{border-color:var(--mint-dark);}
+.input-error{font-size:.76rem;color:#d32f2f;min-height:16px;margin-bottom:9px;text-align:left;}
+.modal-btns{display:flex;gap:10px;}
+.modal-btns button{flex:1;padding:12px;border-radius:10px;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;border:none;}
+.btn-confirm{background:linear-gradient(135deg,var(--mint-dark),var(--mint-deep));color:white;box-shadow:0 4px 14px rgba(61,107,101,.3);}
+.btn-confirm:hover:not(:disabled){transform:translateY(-2px);}
+.btn-confirm:disabled{opacity:.5;cursor:not-allowed;}
+.btn-cancel{background:white;color:var(--text-light);border:1.5px solid #D8E6E3!important;}
+.btn-cancel:hover{border-color:#b0c8c4!important;}
+.spinner{display:inline-block;width:18px;height:18px;border:3px solid rgba(61,107,101,.2);border-top-color:var(--mint-dark);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.success-icon{font-size:3.5rem;margin-bottom:10px;animation:popIn .5s cubic-bezier(.175,.885,.32,1.275) both;}
+@keyframes popIn{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+.success-box{background:linear-gradient(135deg,rgba(139,191,184,.15),rgba(196,151,58,.1));border-radius:12px;padding:12px 16px;margin:12px 0;border:1.5px solid var(--mint-pale);}
+.success-box .sb-item{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--mint-deep);}
+.success-box .sb-name{font-size:.83rem;color:var(--text-light);margin-top:3px;}
+.success-msg{font-size:.88rem;color:var(--text-light);line-height:1.7;margin-bottom:20px;}
+.success-msg strong{color:var(--mint-deep);}
+.btn-close{background:linear-gradient(135deg,var(--mint-dark),var(--mint-deep));color:white;border:none;border-radius:12px;padding:12px 30px;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(61,107,101,.3);transition:all .2s;}
+.btn-close:hover{transform:translateY(-2px);}
+
+/* ══ FOOTER ════════════════════════════════════════════════════ */
+footer{background:linear-gradient(135deg,var(--mint-deep),#2C4A46);color:rgba(255,255,255,.8);text-align:center;padding:48px 20px;position:relative;overflow:hidden;}
+footer::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(196,151,58,.1) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;}
+.footer-icon{font-size:2.5rem;margin-bottom:8px;}
+.footer-name{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold-light);margin-bottom:8px;font-style:italic;}
+.footer-dots{display:flex;justify-content:center;gap:8px;margin:12px 0;}
+.footer-dots span{width:6px;height:6px;border-radius:50%;background:rgba(196,151,58,.4);display:inline-block;}
+footer p{font-size:.84rem;}
+
+/* ══ KEYFRAMES ═════════════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes floatR{0%,100%{transform:scaleX(-1) translateY(0);}50%{transform:scaleX(-1) translateY(-10px);}}
+
+@media(max-width:600px){
+  .giraffe-hero{width:110px;}
+  .moon{width:70px;}
+  .balloon{width:56px;}
+  .hero-cards{gap:9px;}
+  .hcard{min-width:100px;padding:11px 13px;}
+  .modal-step{padding:24px 18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ════════════════════════════════════════════════════ -->
+<section class="hero" id="inicio">
+
+  <!-- Stars -->
+  <svg class="star-deco" style="top:8%;left:48%;width:22px" viewBox="0 0 24 24"><polygon points="12,2 14.9,9.3 22.5,9.5 16.8,14.5 18.8,22 12,17.8 5.2,22 7.2,14.5 1.5,9.5 9.1,9.3" fill="#C4973A" opacity=".9"/></svg>
+  <svg class="star-deco" style="top:5%;right:25%;width:16px" viewBox="0 0 24 24"><polygon points="12,2 14.9,9.3 22.5,9.5 16.8,14.5 18.8,22 12,17.8 5.2,22 7.2,14.5 1.5,9.5 9.1,9.3" fill="#C4973A" opacity=".85"/></svg>
+  <svg class="star-deco" style="top:18%;right:6%;width:18px" viewBox="0 0 24 24"><polygon points="12,2 14.9,9.3 22.5,9.5 16.8,14.5 18.8,22 12,17.8 5.2,22 7.2,14.5 1.5,9.5 9.1,9.3" fill="#C4973A" opacity=".8"/></svg>
+  <svg class="star-deco" style="top:40%;left:6%;width:14px" viewBox="0 0 24 24"><polygon points="12,2 14.9,9.3 22.5,9.5 16.8,14.5 18.8,22 12,17.8 5.2,22 7.2,14.5 1.5,9.5 9.1,9.3" fill="#C4973A" opacity=".75"/></svg>
+  <svg class="star-deco" style="bottom:28%;left:28%;width:12px" viewBox="0 0 24 24"><polygon points="12,2 14.9,9.3 22.5,9.5 16.8,14.5 18.8,22 12,17.8 5.2,22 7.2,14.5 1.5,9.5 9.1,9.3" fill="#C4973A" opacity=".7"/></svg>
+  <svg class="star-deco" style="bottom:18%;right:28%;width:15px" viewBox="0 0 24 24"><polygon points="12,2 14.9,9.3 22.5,9.5 16.8,14.5 18.8,22 12,17.8 5.2,22 7.2,14.5 1.5,9.5 9.1,9.3" fill="#C4973A" opacity=".8"/></svg>
+
+  <!-- Cloud top-left -->
+  <svg class="cloud" style="top:2%;left:-2%;width:clamp(180px,28vw,320px)" viewBox="0 0 320 160" fill="none">
+    <ellipse cx="120" cy="100" rx="110" ry="60" fill="white" opacity=".55"/>
+    <ellipse cx="80" cy="90" rx="70" ry="50" fill="white" opacity=".45"/>
+    <ellipse cx="170" cy="80" rx="80" ry="55" fill="white" opacity=".5"/>
+    <ellipse cx="230" cy="100" rx="70" ry="45" fill="white" opacity=".4"/>
+    <ellipse cx="120" cy="75" rx="60" ry="42" fill="white" opacity=".6"/>
+    <ellipse cx="80" cy="70" rx="50" ry="38" fill="#c8d8d4" opacity=".3"/>
+    <ellipse cx="170" cy="65" rx="55" ry="36" fill="#c8d8d4" opacity=".25"/>
+  </svg>
+
+  <!-- Cloud top-right -->
+  <svg class="cloud" style="top:0%;right:-3%;width:clamp(150px,22vw,260px)" viewBox="0 0 260 130" fill="none">
+    <ellipse cx="130" cy="85" rx="110" ry="50" fill="white" opacity=".5"/>
+    <ellipse cx="90" cy="75" rx="70" ry="45" fill="white" opacity=".45"/>
+    <ellipse cx="170" cy="70" rx="65" ry="42" fill="white" opacity=".5"/>
+    <ellipse cx="100" cy="62" rx="55" ry="38" fill="white" opacity=".55"/>
+    <ellipse cx="90" cy="60" rx="45" ry="32" fill="#c8d8d4" opacity=".28"/>
+  </svg>
+
+  <!-- Cloud bottom-left area -->
+  <svg class="cloud" style="bottom:18%;left:18%;width:clamp(120px,16vw,190px)" viewBox="0 0 190 100" fill="none">
+    <ellipse cx="95" cy="65" rx="80" ry="38" fill="white" opacity=".45"/>
+    <ellipse cx="65" cy="56" rx="52" ry="36" fill="white" opacity=".4"/>
+    <ellipse cx="130" cy="54" rx="50" ry="34" fill="white" opacity=".42"/>
+    <ellipse cx="65" cy="50" rx="40" ry="26" fill="#c8d8d4" opacity=".25"/>
+  </svg>
+
+  <!-- Moon -->
+  <svg class="moon" viewBox="0 0 130 150" fill="none">
+    <ellipse cx="65" cy="75" rx="58" ry="68" fill="#8BAAA6" opacity=".5"/>
+    <ellipse cx="75" cy="72" rx="44" ry="52" fill="#7A9A96" opacity=".45"/>
+    <!-- craters -->
+    <circle cx="48" cy="55" r="8" fill="#6A8A86" opacity=".4"/>
+    <circle cx="75" cy="95" r="6" fill="#6A8A86" opacity=".35"/>
+    <circle cx="88" cy="50" r="5" fill="#6A8A86" opacity=".3"/>
+    <circle cx="40" cy="88" r="4" fill="#6A8A86" opacity=".3"/>
+    <!-- shadow crescent -->
+    <ellipse cx="82" cy="75" rx="40" ry="52" fill="#5A7A76" opacity=".25"/>
+  </svg>
+
+  <!-- Balloon -->
+  <svg class="balloon" viewBox="0 0 100 180" fill="none">
+    <ellipse cx="50" cy="60" rx="38" ry="48" fill="#5A9189" opacity=".85"/>
+    <ellipse cx="38" cy="44" rx="14" ry="16" fill="white" opacity=".25"/>
+    <ellipse cx="32" cy="38" rx="7" ry="8" fill="white" opacity=".2"/>
+    <!-- knot -->
+    <ellipse cx="50" cy="108" rx="5" ry="4" fill="#3D6B65"/>
+    <!-- string -->
+    <path d="M50 112 Q44 130 50 148 Q56 164 50 178" stroke="#8BAAA6" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <!-- Giraffe (watercolor style) -->
+  <svg class="giraffe-hero" style="animation:float 4s ease-in-out infinite;" viewBox="0 0 200 380" fill="none">
+    <!-- Body -->
+    <ellipse cx="100" cy="270" rx="55" ry="72" fill="#C4973A" opacity=".9"/>
+    <!-- Spots body -->
+    <ellipse cx="82" cy="248" rx="16" ry="13" fill="#8B6340" opacity=".6" transform="rotate(-10 82 248)"/>
+    <ellipse cx="118" cy="272" rx="14" ry="12" fill="#8B6340" opacity=".55" transform="rotate(12 118 272)"/>
+    <ellipse cx="90" cy="300" rx="12" ry="10" fill="#8B6340" opacity=".5"/>
+    <ellipse cx="115" cy="245" rx="10" ry="9" fill="#8B6340" opacity=".5"/>
+    <!-- Legs -->
+    <rect x="62" y="328" width="18" height="52" rx="9" fill="#B8853A"/>
+    <rect x="86" y="330" width="18" height="50" rx="9" fill="#B8853A"/>
+    <rect x="110" y="326" width="17" height="54" rx="9" fill="#B8853A"/>
+    <!-- Hooves -->
+    <rect x="60" y="372" width="22" height="10" rx="5" fill="#6B4A2A"/>
+    <rect x="84" y="372" width="22" height="10" rx="5" fill="#6B4A2A"/>
+    <rect x="108" y="372" width="21" height="10" rx="5" fill="#6B4A2A"/>
+    <!-- Neck -->
+    <path d="M90 210 Q95 175 100 118 Q104 78 106 48" stroke="#C4973A" stroke-width="32" stroke-linecap="round"/>
+    <!-- Neck spots -->
+    <ellipse cx="88" cy="165" rx="8" ry="11" fill="#8B6340" opacity=".45" transform="rotate(-5 88 165)"/>
+    <ellipse cx="104" cy="140" rx="7" ry="9" fill="#8B6340" opacity=".4" transform="rotate(8 104 140)"/>
+    <ellipse cx="92" cy="118" rx="6" ry="8" fill="#8B6340" opacity=".4"/>
+    <!-- Head -->
+    <ellipse cx="110" cy="40" rx="26" ry="22" fill="#C4973A" opacity=".92"/>
+    <!-- Head spots -->
+    <ellipse cx="100" cy="34" rx="8" ry="7" fill="#8B6340" opacity=".5" transform="rotate(-15 100 34)"/>
+    <ellipse cx="122" cy="42" rx="7" ry="6" fill="#8B6340" opacity=".45"/>
+    <!-- Ears -->
+    <ellipse cx="90" cy="25" rx="9" ry="14" fill="#C4973A" transform="rotate(-22 90 25)"/>
+    <ellipse cx="90" cy="25" rx="5" ry="8" fill="#E8B87A" transform="rotate(-22 90 25)"/>
+    <ellipse cx="130" cy="22" rx="9" ry="13" fill="#C4973A" transform="rotate(18 130 22)"/>
+    <ellipse cx="130" cy="22" rx="5" ry="7" fill="#E8B87A" transform="rotate(18 130 22)"/>
+    <!-- Ossicones -->
+    <rect x="100" y="8" width="5" height="16" rx="3" fill="#8B6340"/>
+    <circle cx="102" cy="7" r="5" fill="#8B6340"/>
+    <rect x="116" y="6" width="5" height="16" rx="3" fill="#8B6340"/>
+    <circle cx="118" cy="5" r="5" fill="#8B6340"/>
+    <!-- Eye -->
+    <circle cx="103" cy="42" r="6" fill="white"/>
+    <circle cx="103" cy="42" r="4" fill="#2C1A0A"/>
+    <circle cx="104.5" cy="40.5" r="1.5" fill="white"/>
+    <!-- Lashes -->
+    <path d="M98 37 Q96 34 95 32" stroke="#2C1A0A" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M101 36 Q101 33 100 31" stroke="#2C1A0A" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M104 36 Q105 33 107 31" stroke="#2C1A0A" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Nostril -->
+    <ellipse cx="116" cy="50" rx="7" ry="4.5" fill="#B8853A"/>
+    <circle cx="114" cy="50" r="1.5" fill="#6B4A2A"/>
+    <circle cx="118" cy="50" r="1.5" fill="#6B4A2A"/>
+    <!-- Smile -->
+    <path d="M110 56 Q114 60 119 56" stroke="#6B4A2A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <!-- Tail -->
+    <path d="M155 268 Q172 278 168 298 Q165 310 158 307" stroke="#B8853A" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="158" cy="309" r="6" fill="#8B6340"/>
+    <!-- Watercolor texture overlay -->
+    <ellipse cx="100" cy="270" rx="55" ry="72" fill="url(#bodyGrad)" opacity=".15"/>
+    <defs><radialGradient id="bodyGrad" cx="30%" cy="30%"><stop offset="0%" stop-color="white"/><stop offset="100%" stop-color="#8B6340"/></radialGradient></defs>
+  </svg>
+
+
+  <!-- Grass -->
+  <svg class="grass-strip" viewBox="0 0 1200 70" preserveAspectRatio="none">
+    <path d="M0 70 Q25 28 50 48 Q75 12 100 38 Q125 8 150 34 Q175 10 200 36 Q225 12 250 40 Q275 8 300 34 Q325 10 350 36 Q375 6 400 32 Q425 10 450 36 Q475 8 500 34 Q525 10 550 36 Q575 6 600 32 Q625 10 650 36 Q675 8 700 34 Q725 10 750 36 Q775 6 800 32 Q825 10 850 36 Q875 8 900 34 Q925 10 950 36 Q975 6 1000 32 Q1025 10 1050 36 Q1075 8 1100 34 Q1125 10 1150 36 Q1175 8 1200 34 L1200 70 Z" fill="#4A7A58" opacity=".7"/>
+    <path d="M0 70 Q25 38 50 56 Q75 22 100 48 Q125 18 150 44 Q175 20 200 46 Q225 22 250 50 Q275 18 300 44 Q325 20 350 46 Q375 16 400 42 Q425 20 450 46 Q475 18 500 44 Q525 20 550 46 Q575 16 600 42 Q625 20 650 46 Q675 18 700 44 Q725 20 750 46 Q775 16 800 42 Q825 20 850 46 Q875 18 900 44 Q925 20 950 46 Q975 16 1000 42 Q1025 20 1050 46 Q1075 18 1100 44 Q1125 20 1150 46 Q1175 18 1200 44 L1200 70 Z" fill="#3D6B47" opacity=".55"/>
+  </svg>
+
+  <!-- Hero text -->
+  <h1 class="hero-title">
+    Chá do Benício
+  </h1>
+  <div class="hero-cards">
+    <div class="hcard"><div class="hc-icon">🗓️</div><div class="hc-label">Data</div><div class="hc-val">13 de junho<br>de 2026</div></div>
+    <div class="hcard"><div class="hc-icon">🕑</div><div class="hc-label">Horário</div><div class="hc-val">14h00</div></div>
+    <div class="hcard"><div class="hc-icon">📍</div><div class="hc-label">Local</div><div class="hc-val">Rua Maricá, 56<br>Parque Guarus</div></div>
+  </div>
+</section>
+
+<!-- ══ INFO ═════════════════════════════════════════════════════ -->
+<section class="info-section" id="info">
+  <h2 class="sec-title">Sobre o <em>Evento</em></h2>
+  <div class="info-grid" style="max-width:660px;">
+    <div class="icard" style="text-align:left;">
+      <div class="ic-icon" style="text-align:center;">🦒</div>
+      <p style="font-size:.95rem;line-height:1.85;color:var(--text);text-align:center;">Celebraremos a breve chegada do <strong>Benício</strong> com um bom café da tarde e comida caseira das anfitriãs da família em ambiente leve e com chance de brincadeira com brinde.<br><br>Confirme sua presença e agregados no Whats dos papais do Beni. 💬<br><br>Aguardamos vocês lá! 💛</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LISTA ════════════════════════════════════════════════════ -->
+<section class="lista-section" id="lista">
+  <h2 class="sec-title">Lista de <em>Presentes</em></h2>
+  <p class="sec-sub">Escolha quantos itens quiser e informe seu nome — os pais serão avisados! 🎀</p>
+  <div class="lista-wrapper">
+    <div class="lista-notice">
+      <span class="ln-icon">🦒</span>
+      <p>Clique em <strong>"Vou levar!"</strong> nos itens que desejar e informe seu nome. Os pais do Benício receberão um aviso por e-mail. Obrigada pelo carinho! 💛<br><br><span class="attn">⚠️ Atenção:</span> <strong>um mesmo item pode ser escolhido por pessoas diferentes</strong> — cada vaga disponível representa uma unidade que ainda pode ser levada!</p>
+    </div>
+    <div id="lista-container"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-icon">🦒</div>
+  <div class="footer-name">Benício</div>
+  <div class="footer-dots"><span></span><span></span><span></span><span></span><span></span></div>
+  <p>Feito com muito amor para celebrar a chegada do nosso pequeninho</p>
+  <br>
+  <p style="font-size:.72rem;opacity:.35;">© 2026 · Chá de Bebê do Beni</p>
+</footer>
+
+<!-- ══ MODAL PRESENTE ═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-step" id="step-form">
+    <div class="modal-emoji">🎁</div>
+    <h3>Vou levar!</h3>
+    <p class="msub">Qual é o seu nome, titio(a)?</p>
+    <div class="item-label-box" id="modal-item-name"></div>
+    <input type="text" id="modal-input" placeholder="Seu nome completo..." maxlength="60" autocomplete="off"/>
+    <div class="input-error" id="input-error"></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm" id="btn-confirm" onclick="confirmClaim()">Confirmar ✓</button>
+    </div>
+  </div>
+  <div class="modal-step hidden" id="step-loading">
+    <div class="modal-emoji">⏳</div>
+    <h3>Enviando…</h3>
+    <p class="msub">Registrando sua escolha e avisando os pais!</p>
+    <span class="spinner"></span>
+  </div>
+  <div class="modal-step hidden" id="step-success">
+    <div class="success-icon">🎉</div>
+    <h3>Tudo certo!</h3>
+    <div class="success-box">
+      <div class="sb-item" id="success-item"></div>
+      <div class="sb-name" id="success-name"></div>
+    </div>
+    <p class="success-msg" id="success-msg"></p>
+    <button class="btn-close" onclick="closeModal()">Fechar 🦒</button>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const W3F_ACCESS_KEY = "29f9545d-ba49-4833-938d-930cb0117a70";
+
+// ── LISTA ────────────────────────────────────────────────────
+const lista = [
+  { categoria:"🍼 Fraldas", itens:[
+    {id:1,  nome:"Pacote fralda RN (40 un)", marca:"Pampers Premium Care",    icon:"🍼"},
+    {id:2,  nome:"Pacote fralda P (40 un)",  marca:"Pampers Premium Care",    icon:"🍼"},
+    {id:3,  nome:"Pacote fralda P (40 un)",  marca:"Huggies Turma da Mônica", icon:"🍼"},
+    {id:4,  nome:"Pacote fralda P (40 un)",  marca:"Pampers",                 icon:"🍼"},
+    {id:5,  nome:"Pacote fralda P (40 un)",  marca:"Pampers",                 icon:"🍼"},
+    {id:6,  nome:"Pacote fralda P (40 un)",  marca:"Pampers",                 icon:"🍼"},
+    {id:7,  nome:"Pacote fralda P (40 un)",  marca:"Pampers",                 icon:"🍼"},
+    {id:8,  nome:"Pacote fralda P (40 un)",  marca:"Pampers",                 icon:"🍼"},
+    {id:9,  nome:"Pacote fralda P (40 un)",  marca:"Pampers",                 icon:"🍼"},
+    {id:10, nome:"Pacote fralda P (40 un)",  marca:"Pampers",                 icon:"🍼"},
+    {id:11, nome:"Pacote fralda P (40 un)",  marca:"Pampers",                 icon:"🍼"},
+    {id:12, nome:"Pacote fralda P (40 un)",  marca:"Pampers",                 icon:"🍼"},
+    {id:13, nome:"Pacote fralda P (40 un)",  marca:"Pampers",                 icon:"🍼"},
+    {id:14, nome:"Pacote fralda P (40 un)",  marca:"Pampers",                 icon:"🍼"},
+    {id:15, nome:"Pacote fralda M (40 un)",  marca:"Pampers",                 icon:"🍼"},
+    {id:102,nome:"Pacote fralda M (40 un)",  marca:"Pampers",                 icon:"🍼"},
+    {id:103,nome:"Pacote fralda M (40 un)",  marca:"Pampers",                 icon:"🍼"},
+    {id:104,nome:"Pacote fralda M (40 un)",  marca:"Huggies",                 icon:"🍼"},
+    {id:105,nome:"Pacote fralda M (40 un)",  marca:"Huggies",                 icon:"🍼"},
+    {id:106,nome:"Pacote fralda M (40 un)",  marca:"Huggies Turma da Mônica", icon:"🍼"},
+    {id:107,nome:"Pacote fralda M (40 un)",  marca:"Huggies Turma da Mônica", icon:"🍼"},
+    {id:108,nome:"Pacote fralda M (40 un)",  marca:"Huggies Turma da Mônica", icon:"🍼"},
+    {id:16, nome:"Pacote fralda G (40 un)",  marca:"Huggies",                 icon:"🍼"},
+    {id:17, nome:"Pacote fralda G (40 un)",  marca:"Huggies",                 icon:"🍼"},
+    {id:18, nome:"Pacote fralda G (40 un)",  marca:"Huggies",                 icon:"🍼"},
+    {id:19, nome:"Pacote fralda G (40 un)",  marca:"Huggies",                 icon:"🍼"},
+    {id:20, nome:"Pacote fralda XG (40 un)", marca:"Huggies Turma da Mônica", icon:"🍼"},
+    {id:21, nome:"Pacote fralda XG (40 un)", marca:"Huggies Turma da Mônica", icon:"🍼"},
+    {id:22, nome:"Pacote fralda XG (40 un)", marca:"Huggies Turma da Mônica", icon:"🍼"},
+    {id:23, nome:"Pacote fralda XG (40 un)", marca:"Huggies Turma da Mônica", icon:"🍼"},
+    {id:24, nome:"Pacote fralda XG (40 un)", marca:"Huggies Turma da Mônica", icon:"🍼"},
+  ]},
+  { categoria:"🧴 Higiene", itens:[
+    {id:25, nome:"Lenço umedecido",  marca:"", icon:"🧻"},
+    {id:26, nome:"Lenço umedecido",  marca:"", icon:"🧻"},
+    {id:27, nome:"Lenço umedecido",  marca:"", icon:"🧻"},
+    {id:28, nome:"Lenço umedecido",  marca:"", icon:"🧻"},
+    {id:29, nome:"Lenço umedecido",  marca:"", icon:"🧻"},
+    {id:30, nome:"Lenço umedecido",  marca:"", icon:"🧻"},
+    {id:31, nome:"Lenço umedecido",  marca:"", icon:"🧻"},
+    {id:32, nome:"Lenço umedecido",  marca:"", icon:"🧻"},
+    {id:33, nome:"Pomada assadura",  marca:"",        icon:"🧴"},
+    {id:34, nome:"Pomada assadura",  marca:"",        icon:"🧴"},
+    {id:35, nome:"Pomada assadura",  marca:"",               icon:"🧴"},
+    {id:36, nome:"Pomada assadura",  marca:"",               icon:"🧴"},
+    {id:37, nome:"Pomada assadura",  marca:"",               icon:"🧴"},
+    {id:38, nome:"Pomada assadura",  marca:"",               icon:"🧴"},
+    {id:39, nome:"Pomada assadura",  marca:"",               icon:"🧴"},
+    {id:40, nome:"Pomada assadura",  marca:"",               icon:"🧴"},
+    {id:41, nome:"Pomada assadura",  marca:"",               icon:"🧴"},
+    {id:42, nome:"Pomada assadura",  marca:"",               icon:"🧴"},
+    {id:109,nome:"Lixeira antiodor",                          marca:"Clingo", icon:"🗑️"},
+    {id:110,nome:"Esterilizador de mamadeiras e chupetas",   marca:"",        icon:"🍼"},
+    {id:111,nome:"Escovas de limpeza para mamadeiras",       marca:"",        icon:"🍼"},
+  ]},
+  { categoria:"👕 Roupas & Enxoval", itens:[
+    {id:43, nome:"M — Body manga curta",   marca:"", icon:"👕"},
+    {id:44, nome:"M — Body manga curta",   marca:"", icon:"👕"},
+    {id:45, nome:"M — Body manga curta",   marca:"", icon:"👕"},
+    {id:46, nome:"M — Body manga curta",   marca:"", icon:"👕"},
+    {id:47, nome:"M — Body manga curta",   marca:"", icon:"👕"},
+    {id:48, nome:"G — Body manga curta",   marca:"", icon:"👕"},
+    {id:49, nome:"M — Body manga longa",   marca:"", icon:"👕"},
+    {id:50, nome:"M — Body manga longa",   marca:"", icon:"👕"},
+    {id:51, nome:"M — Body manga longa",   marca:"", icon:"👕"},
+    {id:52, nome:"G — Body manga longa",   marca:"", icon:"👕"},
+    {id:53, nome:"M — Macacão",            marca:"", icon:"👕"},
+    {id:54, nome:"M — Macacão",            marca:"", icon:"👕"},
+    {id:55, nome:"M — Macacão",            marca:"", icon:"👕"},
+    {id:56, nome:"G — Macacão",            marca:"", icon:"👕"},
+    {id:57, nome:"M — Macacão",            marca:"", icon:"👕"},
+    {id:58, nome:"M — Culote",             marca:"", icon:"👖"},
+    {id:59, nome:"M — Culote",             marca:"", icon:"👖"},
+    {id:60, nome:"M — Culote",             marca:"", icon:"👖"},
+    {id:61, nome:"G — Culote",             marca:"", icon:"👖"},
+    {id:62, nome:"M — Culote",             marca:"", icon:"👖"},
+    {id:63, nome:"Cueiro",                 marca:"", icon:"🌸"},
+    {id:64, nome:"Cueiro",                 marca:"", icon:"🌸"},
+    {id:65, nome:"Cueiro",                 marca:"", icon:"🌸"},
+    {id:66, nome:"Cueiro",                 marca:"", icon:"🌸"},
+    {id:67, nome:"Cueiro",                 marca:"", icon:"🌸"},
+    {id:68, nome:"Cueiro",                 marca:"", icon:"🌸"},
+    {id:69, nome:"Cueiro",                 marca:"", icon:"🌸"},
+    {id:70, nome:"Cueiro",                                                    marca:"", icon:"🌸"},
+    {id:112,nome:"Canguru",                                                   marca:"", icon:"👶"},
+    {id:113,nome:"Mosquiteiro para berço",                                    marca:"", icon:"🛏️"},
+    {id:114,nome:"Tapete de atividades",                                      marca:"", icon:"🎯"},
+    {id:115,nome:"Mordedor",                                                  marca:"", icon:"🦷"},
+    {id:116,nome:"Chocalho",                                                  marca:"", icon:"🎶"},
+    {id:117,nome:"Chocalho",                                                  marca:"", icon:"🎶"},
+    {id:118,nome:"Chupeta fase 1",                                            marca:"", icon:"🍬"},
+    {id:119,nome:"Chupeta fase 1",                                            marca:"", icon:"🍬"},
+    {id:120,nome:"Chupeta fase 2",                                            marca:"", icon:"🍬"},
+    {id:121,nome:"Chupeta fase 2",                                            marca:"", icon:"🍬"},
+    {id:122,nome:"Potes para congelar leite",                                 marca:"", icon:"🧊"},
+    {id:123,nome:"Manta",                                                     marca:"", icon:"🧶"},
+    {id:124,nome:"Manta",                                                     marca:"", icon:"🧶"},
+    {id:125,nome:"Manta",                                                     marca:"", icon:"🧶"},
+    {id:126,nome:"Manta",                                                     marca:"", icon:"🧶"},
+    {id:127,nome:"Manta",                                                     marca:"", icon:"🧶"},
+    {id:128,nome:"Mamadeira grande + bico para leite",                        marca:"", icon:"🍼"},
+    {id:129,nome:"Mamadeira média + bico para leite",                         marca:"", icon:"🍼"},
+    {id:130,nome:"Mamadeira pequena + bico para leite",                       marca:"", icon:"🍼"},
+    {id:131,nome:"Aquecedor de mamadeiras",                                   marca:"", icon:"🔆"},
+    {id:132,nome:"Trocador de Cômoda",                                        marca:"", icon:"🛏️"},
+    {id:133,nome:"Kit Bolsas",                                                marca:"", icon:"👜"},
+    {id:134,nome:"Banheira",                                                  marca:"", icon:"🛁"},
+  ]},
+];
+
+// ── SUPABASE ──────────────────────────────────────────────────
+const SUPABASE_URL      = "https://kurladluwqjvyxhnhktn.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1cmxhZGx1d3Fqdnl4aG5oa3RuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg5NzI1MDIsImV4cCI6MjA5NDU0ODUwMn0.mXTYTOjwQXas55yktfthH1iigLZCksf4p8pAS8-YN2s";
+const supabaseClient    = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// ── VISITOR ID (localStorage apenas para identificador) ───────
+function getVisitorId() {
+  let id = localStorage.getItem('beni_visitante_id');
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem('beni_visitante_id', id);
+  }
+  return id;
+}
+
+// ── STATE ─────────────────────────────────────────────────────
+let claimed    = {};
+let currentId  = null;
+let confirming = false; // evita duplo clique
+
+// ── LOAD RESERVATIONS FROM SUPABASE ───────────────────────────
+async function loadReservations() {
+  try {
+    const { data, error } = await supabaseClient
+      .from('reservas_itens')
+      .select('item_id');
+    if (error) throw error;
+    claimed = {};
+    (data || []).forEach(r => { claimed[r.item_id] = true; });
+  } catch (e) {
+    console.warn('loadReservations:', e.message || e);
+    // falha silenciosa — renderiza com claimed vazio
+  }
+}
+
+// ── REGISTER VISIT ────────────────────────────────────────────
+async function registrarVisita() {
+  try {
+    await supabaseClient.from('leaderboard').insert({
+      visitante_id: getVisitorId(),
+      acao:         'visitou_site',
+      item_id:      null,
+    });
+  } catch (e) {
+    console.warn('registrarVisita:', e.message || e);
+  }
+}
+
+// ── WEB3FORMS ─────────────────────────────────────────────────
+async function submitForm(params) {
+  try {
+    const resp = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: W3F_ACCESS_KEY,
+        subject:    params.subject || 'Chá do Beni',
+        message:    params.message || '',
+        from_name:  'Site Chá do Beni',
+        botcheck:   ''
+      })
+    });
+    const data = await resp.json();
+    if (!data.success) console.warn('Web3Forms:', data.message);
+  } catch(e) {
+    console.warn('submitForm:', e.message || e);
+  }
+}
+
+// ── RENDER ────────────────────────────────────────────────────
+function render() {
+  const wrap = document.getElementById('lista-container');
+  wrap.innerHTML = '';
+  lista.forEach(cat => {
+    const h = document.createElement('div');
+    h.className = 'cat-title';
+    h.textContent = cat.categoria;
+    wrap.appendChild(h);
+
+    const groups = {};
+    cat.itens.forEach(item => {
+      if(!groups[item.nome]) groups[item.nome] = [];
+      groups[item.nome].push(item);
+    });
+
+    Object.entries(groups).forEach(([, items]) => {
+      const free  = items.filter(i => !claimed[i.id]);
+      const total = items.length;
+      const row   = document.createElement('div');
+
+      if(free.length === 0) {
+        row.className = 'item-row taken';
+        row.innerHTML = `
+          <div class="item-icon">${items[0].icon}</div>
+          <div class="item-info">
+            <div class="item-name">${items[0].nome}</div>
+            ${items[0].marca ? `<div class="item-brand">✦ ${items[0].marca}</div>` : ''}
+          </div>
+          <div class="item-claimer"><div class="taken-badge">✓ Já escolhido</div></div>`;
+      } else {
+        row.className = 'item-row';
+        const slotTxt = free.length < total
+          ? `${free.length} de ${total} vagas`
+          : free.length > 1 ? `${free.length} vagas` : '';
+        row.innerHTML = `
+          <div class="item-icon">${free[0].icon}</div>
+          <div class="item-info">
+            <div class="item-name">${free[0].nome}</div>
+            ${free[0].marca ? `<div class="item-brand">✦ ${free[0].marca}</div>` : ''}
+          </div>
+          <div class="item-claimer">
+            ${slotTxt ? `<span class="slot-count">${slotTxt}</span>` : ''}
+            <button class="claim-btn" onclick="openModal(${free[0].id})">Vou levar! 🦒</button>
+          </div>`;
+      }
+      wrap.appendChild(row);
+    });
+  });
+}
+
+// ── MODAL STEPS ───────────────────────────────────────────────
+function showStep(id) {
+  ['step-form','step-loading','step-success'].forEach(s =>
+    document.getElementById(s).classList.toggle('hidden', s !== id)
+  );
+}
+
+function openModal(itemId) {
+  currentId = itemId;
+  const item = lista.flatMap(c=>c.itens).find(i=>i.id===itemId);
+  document.getElementById('modal-item-name').textContent = item.icon + ' ' + item.nome + (item.marca ? ' · ' + item.marca : '');
+  document.getElementById('modal-input').value = '';
+  document.getElementById('input-error').textContent = '';
+  document.getElementById('btn-confirm').disabled = false;
+  confirming = false;
+  showStep('step-form');
+  document.getElementById('modal-overlay').classList.add('active');
+  setTimeout(() => document.getElementById('modal-input').focus(), 250);
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('active');
+  currentId = null;
+}
+
+async function confirmClaim() {
+  if (confirming) return; // evita duplo clique
+  const name = document.getElementById('modal-input').value.trim();
+  if(!name) {
+    document.getElementById('input-error').textContent = '⚠️ Por favor, informe seu nome!';
+    document.getElementById('modal-input').focus();
+    return;
+  }
+
+  confirming = true;
+  document.getElementById('btn-confirm').disabled = true;
+  const item    = lista.flatMap(c=>c.itens).find(i=>i.id===currentId);
+  const now     = new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+  const visId   = getVisitorId();
+  showStep('step-loading');
+
+  // Inserir reserva no Supabase
+  try {
+    const { error: resErr } = await supabaseClient
+      .from('reservas_itens')
+      .insert({ item_id: currentId, visitante_id: visId });
+    if (resErr) throw resErr;
+
+    // Registrar no leaderboard
+    await supabaseClient.from('leaderboard').insert({
+      visitante_id: visId,
+      acao:         'reservou_item',
+      item_id:      currentId,
+    });
+  } catch (e) {
+    console.warn('confirmClaim Supabase:', e.message || e);
+    alert('Não foi possível registrar sua escolha agora. Tente novamente.');
+    confirming = false;
+    document.getElementById('btn-confirm').disabled = false;
+    showStep('step-form');
+    return;
+  }
+
+  // Enviar e-mail
+  await submitForm({
+    subject: '🦒 Presente reservado — Chá do Beni',
+    message: '🎁 ' + name + ' vai levar:\n\n' + item.nome + (item.marca ? ' (' + item.marca + ')' : '') + '\n\nData: ' + now,
+  });
+
+  // Recarregar reservas e rerenderizar
+  await loadReservations();
+  render();
+
+  document.getElementById('success-item').textContent = item.icon + ' ' + item.nome;
+  document.getElementById('success-name').textContent = '👤 ' + name;
+  document.getElementById('success-msg').innerHTML =
+    'Seu nome foi enviado para os pais do <strong>Benício</strong>! 🦒<br>Eles já sabem que você vai levar esse presentinho. Muito obrigada pelo carinho! 💛';
+  showStep('step-success');
+  confirming = false;
+}
+
+document.getElementById('modal-input').addEventListener('keydown', e => { if(e.key==='Enter') confirmClaim(); });
+document.getElementById('modal-overlay').addEventListener('click', function(e) {
+  if(e.target===this && document.getElementById('step-loading').classList.contains('hidden')) closeModal();
+});
+
+// ── INIT ──────────────────────────────────────────────────────
+(async () => {
+  await loadReservations();
+  render();
+  registrarVisita(); // fire-and-forget
+})();
+</script>
+</body>
+</html>
